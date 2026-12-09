@@ -35,7 +35,8 @@ class hook_callbacks {
     public static function before_footer_html_generation(before_footer_html_generation $hook): void {
         global $CFG, $PAGE;
 
-        if (during_initial_install() || (defined('AJAX_SCRIPT') && AJAX_SCRIPT) || (defined('CLI_SCRIPT') && CLI_SCRIPT)) {
+        $iscli = defined('CLI_SCRIPT') && CLI_SCRIPT && (!defined('PHPUNIT_TEST') || !PHPUNIT_TEST);
+        if (during_initial_install() || (defined('AJAX_SCRIPT') && AJAX_SCRIPT) || $iscli) {
             return;
         }
 
