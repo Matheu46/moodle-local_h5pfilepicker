@@ -10,6 +10,5 @@ All notable changes to `local_h5pfilepicker` will be documented in this file.
 - AMD bridge (`local_h5pfilepicker/editor_bridge`) adding a **"Choose from Moodle"** button to H5P File, Image, Audio, and Video widgets inside the standard H5P editor iframe.
 - Fetches selected files from Moodle's draft area (`draftfile.php`) and passes them directly to H5P's native upload flow.
 - Admin setting (`local_h5pfilepicker/enabled`) to toggle the feature globally.
-- English (`en`) and Brazilian Portuguese (`pt_br`) language packs.
 - Null privacy provider (`\local_h5pfilepicker\privacy\provider`).
 - PHPUnit test suite (`tests/hook_callbacks_test.php` and `tests/privacy/provider_test.php`).
