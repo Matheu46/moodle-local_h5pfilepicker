@@ -23,8 +23,8 @@ namespace local_h5pfilepicker\privacy;
  * @category   test
  * @copyright  2026 Matheus Mathias
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_h5pfilepicker\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 final class provider_test extends \advanced_testcase {
     /**
      * Verify that the privacy provider returns the expected null-provider reason string.

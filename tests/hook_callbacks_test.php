@@ -25,8 +25,8 @@ use core\hook\output\before_footer_html_generation;
  * @category   test
  * @copyright  2026 Matheus Mathias
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_h5pfilepicker\hook_callbacks
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(hook_callbacks::class)]
 final class hook_callbacks_test extends \advanced_testcase {
     /** @var array Backup of $_GET superglobal. */
     private array $originalget = [];
