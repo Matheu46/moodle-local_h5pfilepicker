@@ -1,6 +1,6 @@
 # local_h5pfilepicker
 
-Moodle local plugin that adds a **"Choose from Moodle" / "Escolher do Moodle"** button inside the standard H5P editor (`contentbank/edit.php` and `h5p/edit.php`), allowing authors to pick files from Moodle repositories (Private files, Recent files, Google Drive, etc.) directly in H5P file, image, audio, and video fields.
+Moodle local plugin that adds a **"Choose from Moodle"** button inside the standard H5P editor (`contentbank/edit.php` and `h5p/edit.php`), allowing authors to pick files from Moodle repositories (Private files, Recent files, Google Drive, etc.) directly in H5P file, image, audio, and video fields.
 
 ## How it works
 

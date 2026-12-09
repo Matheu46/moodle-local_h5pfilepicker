@@ -383,11 +383,17 @@ export const init = async() => {
     };
 
     const existingIframes = document.querySelectorAll(IFRAME_SELECTOR);
-    existingIframes.forEach((iframe) => watchIframe(iframe, strings));
+    if (existingIframes.length > 0) {
+        existingIframes.forEach((iframe) => watchIframe(iframe, strings));
+        return;
+    }
 
     const observer = new MutationObserver(() => {
         const iframes = document.querySelectorAll(IFRAME_SELECTOR);
-        iframes.forEach((iframe) => watchIframe(iframe, strings));
+        if (iframes.length > 0) {
+            iframes.forEach((iframe) => watchIframe(iframe, strings));
+            observer.disconnect();
+        }
     });
 
     observer.observe(document.body, {

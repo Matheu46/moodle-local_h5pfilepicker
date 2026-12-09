@@ -43,12 +43,12 @@ class hook_callbacks {
             return;
         }
 
-        $enabled = get_config('local_h5pfilepicker', 'enabled');
-        if ($enabled !== false && empty($enabled)) {
+        if (!self::is_h5p_editor_page()) {
             return;
         }
 
-        if (!self::is_h5p_editor_page()) {
+        $enabled = get_config('local_h5pfilepicker', 'enabled');
+        if ($enabled !== false && empty($enabled)) {
             return;
         }
 
