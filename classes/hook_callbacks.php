@@ -118,16 +118,14 @@ class hook_callbacks {
         }
 
         if (str_ends_with($path, '/contentbank/edit.php')) {
-            $plugin = optional_param('plugin', '', PARAM_PLUGIN);
-            if ($plugin === 'h5p') {
-                return true;
-            }
-
             $id = optional_param('id', 0, PARAM_INT);
             if ($id > 0) {
                 $contenttype = $DB->get_field('contentbank_content', 'contenttype', ['id' => $id]);
                 return $contenttype === 'contenttype_h5p';
             }
+
+            $plugin = optional_param('plugin', '', PARAM_PLUGIN);
+            return $plugin === 'h5p';
         }
 
         return false;
