@@ -62,7 +62,8 @@ class hook_callbacks {
         }
 
         $draftitemid = file_get_unused_draft_itemid();
-        $maxbytes = get_max_upload_file_size($CFG->maxbytes);
+        $coursemaxbytes = !empty($PAGE->course->maxbytes) ? $PAGE->course->maxbytes : 0;
+        $maxbytes = get_max_upload_file_size($CFG->maxbytes, $coursemaxbytes);
 
         $types = [
             'image' => ['web_image'],
@@ -118,16 +119,31 @@ class hook_callbacks {
         }
 
         if (str_ends_with($path, '/contentbank/edit.php')) {
-            $plugin = optional_param('plugin', '', PARAM_PLUGIN);
-            if ($plugin === 'h5p') {
-                return true;
-            }
-
             $id = optional_param('id', 0, PARAM_INT);
             if ($id > 0) {
                 $contenttype = $DB->get_field('contentbank_content', 'contenttype', ['id' => $id]);
                 return $contenttype === 'contenttype_h5p';
             }
+
+            $plugin = optional_param('plugin', '', PARAM_PLUGIN);
+            return $plugin === 'h5p';
+        }
+
+        if (str_ends_with($path, '/course/modedit.php')) {
+            $update = optional_param('update', 0, PARAM_INT);
+            if ($update > 0) {
+                $modulename = $DB->get_field_sql(
+                    'SELECT md.name
+                       FROM {modules} md
+                       JOIN {course_modules} cm ON cm.module = md.id
+                      WHERE cm.id = :cmid',
+                    ['cmid' => $update]
+                );
+                return $modulename === 'hvp';
+            }
+
+            $add = optional_param('add', '', PARAM_PLUGIN);
+            return $add === 'hvp';
         }
 
         return false;

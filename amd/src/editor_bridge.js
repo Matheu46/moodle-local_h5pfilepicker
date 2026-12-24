@@ -26,7 +26,7 @@ import Notification from 'core/notification';
 
 const CONFIG_ELEMENT_ID = 'local-h5pfilepicker-config';
 const STYLE_ELEMENT_ID = 'local-h5pfilepicker-styles';
-const IFRAME_SELECTOR = 'iframe[name="h5p-editor"], .h5p-editor iframe';
+const IFRAME_SELECTOR = 'iframe[name="h5p-editor"], iframe.h5p-editor-iframe, .h5p-editor iframe';
 
 /** @type {Object|null} */
 let filePickerConfig = null;

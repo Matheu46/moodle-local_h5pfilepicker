@@ -222,6 +222,80 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->assertArrayHasKey('file', $config);
 
         $_GET['id'] = $otherid;
+        $_GET['plugin'] = 'h5p';
+        $this->assertSame('', $this->run_hook());
+    }
+
+    /**
+     * Ensure /course/modedit.php?add=hvp injects config and other modules are skipped.
+     */
+    public function test_mod_hvp_add_page(): void {
+        global $PAGE;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $PAGE->set_url(new \moodle_url('/course/modedit.php', ['add' => 'hvp']));
+        $PAGE->set_context(\context_system::instance());
+
+        $_GET['add'] = 'hvp';
+        $html = $this->run_hook();
+        $config = $this->extract_config($html);
+        $this->assertArrayHasKey('image', $config);
+
+        $_GET['add'] = 'forum';
+        $this->assertSame('', $this->run_hook());
+    }
+
+    /**
+     * Ensure /course/modedit.php?update=... checks the course module type without requiring mod_hvp tables.
+     */
+    public function test_mod_hvp_update_page(): void {
+        global $DB, $PAGE;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $context = \context_course::instance($course->id);
+
+        $hvpmoduleid = $DB->get_field('modules', 'id', ['name' => 'hvp']);
+        if (!$hvpmoduleid) {
+            $hvpmoduleid = $DB->insert_record('modules', (object) [
+                'name' => 'hvp',
+                'cron' => 0,
+                'lastcron' => 0,
+                'visible' => 1,
+            ]);
+        }
+        $forummoduleid = $DB->get_field('modules', 'id', ['name' => 'forum'], MUST_EXIST);
+
+        $hvpcmid = $DB->insert_record('course_modules', (object) [
+            'course' => $course->id,
+            'module' => $hvpmoduleid,
+            'instance' => 1,
+            'section' => 0,
+            'added' => time(),
+        ]);
+
+        $forumcmid = $DB->insert_record('course_modules', (object) [
+            'course' => $course->id,
+            'module' => $forummoduleid,
+            'instance' => 1,
+            'section' => 0,
+            'added' => time(),
+        ]);
+
+        $PAGE->set_url(new \moodle_url('/course/modedit.php', ['update' => $hvpcmid]));
+        $PAGE->set_context($context);
+
+        $_GET['update'] = $hvpcmid;
+        $html = $this->run_hook();
+        $config = $this->extract_config($html);
+        $this->assertArrayHasKey('video', $config);
+
+        $_GET['update'] = $forumcmid;
+        $_GET['add'] = 'hvp';
         $this->assertSame('', $this->run_hook());
     }
 }
