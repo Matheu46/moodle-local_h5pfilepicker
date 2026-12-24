@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_h5pfilepicker';
-$plugin->version = 2026120800;
+$plugin->version = 2026122400;
 $plugin->requires = 2024042200; // Moodle 4.4+.
-$plugin->maturity = MATURITY_BETA;
-$plugin->release = 'v0.1.0';
+$plugin->maturity = MATURITY_STABLE;
+$plugin->release = 'v0.2.0';
