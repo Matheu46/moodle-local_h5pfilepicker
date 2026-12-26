@@ -1,0 +1,31 @@
+{
+    "name": "matheu46/moodle-local_h5pfilepicker",
+    "description": "Moodle local plugin that adds a 'Choose from Moodle' button inside the H5P and mod_hvp editors so authors can pick files from Moodle repositories.",
+    "type": "moodle-local",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/Matheu46/moodle-local_h5pfilepicker",
+    "keywords": [
+        "moodle",
+        "moodle-local",
+        "h5p",
+        "filepicker",
+        "repositories",
+        "hvp"
+    ],
+    "authors": [
+        {
+            "name": "Matheus Mathias",
+            "homepage": "https://github.com/Matheu46"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Matheu46/moodle-local_h5pfilepicker/issues",
+        "source": "https://github.com/Matheu46/moodle-local_h5pfilepicker"
+    },
+    "require": {
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "extra": {
+        "installer-name": "h5pfilepicker"
+    }
+}
