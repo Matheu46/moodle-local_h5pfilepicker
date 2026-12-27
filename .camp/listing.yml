@@ -1,0 +1,25 @@
+name: H5P Moodle File Picker
+summary: Adds a "Choose from Moodle" button inside the H5P and mod_hvp editors so authors can pick files directly from Moodle repositories.
+description: |
+  H5P Moodle File Picker (local_h5pfilepicker) is a Moodle local plugin that adds a "Choose from Moodle" button inside the standard H5P editor (contentbank/edit.php and h5p/edit.php) and the mod_hvp activity editor (course/modedit.php), allowing authors to pick files from Moodle repositories (Private files, Recent files, Google Drive, etc.) directly in H5P file, image, audio, and video fields.
+
+  Features:
+  - Seamless Repository Integration: Picks image, audio, video, and generic files using Moodle's native File Picker.
+  - Core H5P & mod_hvp Support: Works in both Content Bank / Core H5P editors and mod_hvp activity editing forms.
+  - Native H5P Upload Pipeline: Transfers selected draft files directly into H5P's own upload handler so progress, preview, and packaging work natively.
+  - Global Toggle: Enable or disable the button from Site administration -> Plugins -> Local plugins -> H5P Moodle File Picker.
+
+  Requires Moodle 4.4 or later.
+labels:
+  - fully-free
+category: local
+screenshots:
+  - path: .camp/screenshots/screenshot-2026-12-09-101442.png
+    caption: Choose from Moodle button added below the standard H5P image upload control
+  - path: .camp/screenshots/screenshot-2026-12-09-101545.png
+    caption: Choose from Moodle button inside the H5P audio upload dialog
+  - path: .camp/screenshots/screenshot-2026-12-09-101733.png
+    caption: Native Moodle File Picker opened directly from the H5P editor
+links:
+  docs: https://github.com/Matheu46/moodle-local_h5pfilepicker#readme
+  issues: https://github.com/Matheu46/moodle-local_h5pfilepicker/issues
